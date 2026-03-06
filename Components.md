@@ -49,7 +49,7 @@ If you **do not need runtime behavior**, use `q-template` instead.
     q-property { title }
 
     div {
-      h3 { ${this.component.title} }
+      h3 { text { ${this.component.title} } }
       slot { body }
     }
   }
@@ -143,17 +143,29 @@ q-component sender {
 
 ```
 
-Connect them:
+Connect them using sender.signal.connect(receiver.method):
 
 ```qhtml
-other-component { 
-   onReady {
-      this.querySelector("#sender")
-          .sendNotify.connect(this.component.notify);
-   }
-   
-   sender { id: "sender" } /* instance of q-component */
+q-component sender {
+  q-signal sendNotify(message)
+
+  button {
+    text { Send }
+    onclick { this.component.sendNotify("Hello"); }
+  }
 }
+sender { id: "sender" } /* instance of q-component */
+
+q-component other-component { 
+  function notify(message) { alert(message) }
+  onReady {
+
+    $("#sender").sendNotify.connect(this.component.notify);
+  }
+
+
+}
+other-component { }
 ```
 
 Signals support:
