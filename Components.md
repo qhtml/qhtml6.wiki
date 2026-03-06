@@ -236,14 +236,26 @@ this.component.editor  → DOM node
 
 ```qhtml
 q-component my-component {
-  q-property myprop: q-bind {
-    return window.getSelection().baseNode.textContent
+  function myprop() {
+    const src = new Date();
+    return src;
   }
+  q-property prop2: q-bind { return this.myprop() }
+  slot { main }
 }
 
 my-component {
-  div { q-bind { return this.component.myprop } }
+  div {
+    div { text { ${this.component.prop2} } }
+  }
+  button { 
+    text {hello world }
+    onmouseover { 
+      this.component.update()
+    }
+  }
 }
+
 ```
 
 To re-evaluate:
@@ -355,9 +367,9 @@ q-component modal-box {
   q-signal closed()
 
   function close() {
-    this.component.open = false;
-    this.component.update();
-    this.component.closed();
+    this.open = false;
+    this.update();
+    this.closed();
   }
 
   div {
