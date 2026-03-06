@@ -49,7 +49,7 @@ If you **do not need runtime behavior**, use `q-template` instead.
     q-property { title }
 
     div {
-      h3 { q-bind { return this.component.title; } }
+      h3 { ${this.component.title} }
       slot { body }
     }
   }
