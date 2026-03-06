@@ -139,6 +139,8 @@ q-component sender {
     onclick { this.component.sendNotify("Hello"); }
   }
 }
+
+
 ```
 
 Connect them:
@@ -149,6 +151,8 @@ other-component {
       this.querySelector("#sender")
           .sendNotify.connect(this.component.notify);
    }
+   
+   sender { id: "sender" } /* instance of q-component */
 }
 ```
 
