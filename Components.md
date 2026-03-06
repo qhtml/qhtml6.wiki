@@ -213,11 +213,11 @@ You can bind a real DOM node to a component property.
 ```qhtml
 q-component builder-box {
   property editor {
-    q-editor { }
+    div { text { hello } }
   }
 
   onReady {
-    this.component.editor.setAttribute("data-ready", "1");
+    this.component.editor.textContent = "hello world"
   }
 }
 ```
@@ -253,6 +253,7 @@ my-component {
     onmouseover { 
       this.component.update()
     }
+    onclick { this.component.update() }
   }
 }
 
